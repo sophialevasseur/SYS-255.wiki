@@ -26,7 +26,12 @@
 * "Enter the new WAN IPv4 address" --- > 10.0.17.109 
 * **Self Note**: Every person has an individually assigned IP address that should be linked to the top of the lab
 * "Enter the new WAN IPv4 subnet bit count" --- > 24
-* 
+* "For a WAN, enter the new WAN IPv4 upstream gateway address" --- > 10.0.17.2
+* "Configure IPv6 address WAN interface via DHPC6" --- > No
+* "Press enter for none"
+* "Do you want to revert to http as the web configurator protocol?" --- > No
+***You should be back at the main firewall screen***
+----
 
 
 
