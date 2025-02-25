@@ -20,7 +20,7 @@
 * WAN Interface Name: EM0
 * LAN Interface Name: EM1
 * "Would you like to proceed?" --- > Yes
-### Set interface IP address
+### Select 2 to Set interface IP address
 * "Enter the number of the interface you wish to configure" --- > 1 (WAN)
 * "Configure IPv4 address WAN interface via DHPC?" --- > No
 * "Enter the new WAN IPv4 address" --- > 10.0.17.109 
