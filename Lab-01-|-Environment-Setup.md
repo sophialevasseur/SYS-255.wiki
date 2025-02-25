@@ -9,9 +9,9 @@
 * Network Adapter 2: SYS-255-02-LAN sophia-levasseur
 -----
 * Power on your fw01 VM and Open a VM Console
-![image](https://github.com/user-attachments/assets/10927132-968f-4d76-b6d4-2e7e00879c49)
 * **Teachers Note**: The default username for pfsense is Champuser
 * **Teachers Note**: The default password for pfsense is Ch@mpl@1n!22
+![image](https://github.com/user-attachments/assets/10927132-968f-4d76-b6d4-2e7e00879c49)
 -----
 ## Assign Interfaces
 * **Self Note**: Selecting 4 will reset to factory defaults
