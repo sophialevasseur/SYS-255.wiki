@@ -20,7 +20,7 @@
 * WAN Interface Name: EM0
 * LAN Interface Name: EM1
 * "Would you like to proceed?" --- > Yes
-### Select 2 to Set interface IP address
+### Select 2 to Set WAN interface IP address
 * "Enter the number of the interface you wish to configure" --- > 1 (WAN)
 * "Configure IPv4 address WAN interface via DHPC?" --- > No
 * "Enter the new WAN IPv4 address" --- > 10.0.17.109 
@@ -30,8 +30,33 @@
 * "Configure IPv6 address WAN interface via DHPC6" --- > No
 * "Press enter for none"
 * "Do you want to revert to http as the web configurator protocol?" --- > No
-***You should be back at the main firewall screen***
-----
+**You should be back at the main firewall screen**
+### Select 2 to set the LAN interface IP address
+* "Enter the number of the interface you wish to configure" --- > 2 (LAN)
+* "Enter the new LAN IPv4 address" --- > 10.0.5.2
+* "Enter the new LAN IPv4 subnet bit count" --- > 24
+* "For a LAN, enter the new WAN IPv4 upstream gateway address" --- > None
+* "Enter the new LAN IPv6 address " --- > No
+* "Do you want to enable the DHCP server on LAN?" --- > No
+* "Do you want to revert to http as the web configurator protocol?" --- > No
+-----
+* Firewall should look like this: 
+![image](https://github.com/user-attachments/assets/474ffd06-8055-41dc-a8a8-c4999c007295)
+-----
+# wks01
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
