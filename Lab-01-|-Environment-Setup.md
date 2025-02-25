@@ -1,4 +1,20 @@
 # fw01
+* **Teachers Note**: This lab is the very first step in building a small enterprise network and will serve as the foundation of future labs.  Some of you may be familiar with VMWare Workstation.  This environment is very similar but allows remote access and leverages the VMWare vsphere product.  In this lab you will:
+1.  **Teachers Note**: Become familiar with your lab environment
+2. Configure your own firewall that separates your student local area network from the other students in the class (SYS255-WAN)
+3. Configure a single Windows 10 Workstation to communicate with the Internet
+-----
+* In your VM settings change your network adapters 
+* Network Adapter 1: SYS-255-02-WAN
+* Network Adapter 2: SYS-255-02-LAN sophia-levasseur
+-----
+* Power on your fw01 VM and Open a VM Console
+![image](https://github.com/user-attachments/assets/10927132-968f-4d76-b6d4-2e7e00879c49)
+
+
+
+
+
 * ## In settings ensure that adapter 1 is connected to WAN and that adapter 2 is connected to LAN-sophia
 * ## Power on fw01
 
