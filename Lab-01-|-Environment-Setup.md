@@ -1,6 +1,6 @@
 # fw01
 * **Teachers Note**: This lab is the very first step in building a small enterprise network and will serve as the foundation of future labs.  Some of you may be familiar with VMWare Workstation.  This environment is very similar but allows remote access and leverages the VMWare vsphere product.  In this lab you will:
-1.  **Teachers Note**: Become familiar with your lab environment
+1. Become familiar with your lab environment
 2. Configure your own firewall that separates your student local area network from the other students in the class (SYS255-WAN)
 3. Configure a single Windows 10 Workstation to communicate with the Internet
 -----
@@ -10,6 +10,23 @@
 -----
 * Power on your fw01 VM and Open a VM Console
 ![image](https://github.com/user-attachments/assets/10927132-968f-4d76-b6d4-2e7e00879c49)
+* **Teachers Note**: The default username for pfsense is Champuser
+* **Teachers Note**: The default password for pfsense is Ch@mpl@1n!22
+-----
+## Assign Interfaces
+* **Self Note**: Selecting 4 will reset to factory defaults
+### Select 1 to reassign Network Interfaces and follow the following steps:
+* "Should VLANS be set up now?" --- > No
+* WAN Interface Name: EM0
+* LAN Interface Name: EM1
+* "Would you like to proceed?" --- > Yes
+## Set interface IP address
+*
+
+
+
+
+
 
 
 
