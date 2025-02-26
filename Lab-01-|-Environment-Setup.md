@@ -30,7 +30,7 @@
 * "Configure IPv6 address WAN interface via DHPC6" --- > No
 * "Press enter for none"
 * "Do you want to revert to http as the web configurator protocol?" --- > No
-**You should be back at the main firewall screen**
+* **You should be back at the main firewall screen**
 ### Select 2 to set the LAN interface IP address
 * "Enter the number of the interface you wish to configure" --- > 2 (LAN)
 * "Enter the new LAN IPv4 address" --- > 10.0.5.2
@@ -44,7 +44,43 @@
 ![image](https://github.com/user-attachments/assets/474ffd06-8055-41dc-a8a8-c4999c007295)
 -----
 # wks01
+* In your VM settings change your network adapter
+* Network Adapter 1: **SYS-255-02-LAN sophia-levasseur**
+* Open up and sign into your workstation
+-----
+## Computer Hostname
+* Open File Explorer
+* Right-click on **This PC**
+* Click **Properties**
+* Click on **Change Settings**
+* Click **Change** next to **To rename this computer…**
+* Rename: **wks01-sophia**
+-----
+## Admin Privileges 
+* In the Windows search type **lusrmgr.msc**
+* Right-click on **Users** and select **New User**
+* Username: sophia.levasseur-loc
+* Full Name: sophia.levasseur-loc
+* Description: New Local Admin Acct
+* Create a password
+* select **Password never expires** and then **Create**
+-----
+![image](https://github.com/user-attachments/assets/74cd942e-a17c-47be-8ebd-37990cc90389)
+----- 
+* 
 
+
+
+
+* **Network and Sharing Center** ---> **Ethernet0** --- > **Properties** --- > Select **Internet Protocol Version (TCP/IPv4)** and click **Properties**
+* Select "Use the following IP address" 
+* IP Address: **10.0.5.100**
+* Subnet Mask: **255.255.255.0**
+* Default Gateway: **10.0.5.2**
+* Select "Use the following DNS server address"
+* Preferred DNS Server: **10.0.5.2**
+* Click **Ok** to save work
+-----
 
 
 
