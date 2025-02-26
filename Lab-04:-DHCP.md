@@ -7,4 +7,8 @@
 * **Teacher Notes**: While it may seem otherwise, your Windows Server does indeed have a web browser. There are a number of ways to run the Program File iexplorer.exe.
 -----
 * On your ad01-sophia: 
+* Open command prompt as an admin
+* Command: **ssh sophia@dhcp01-sophia**
+* Go to this website to download Rocky Linux 8 https://docs.rockylinux.org/guides/8_6_installation/
+
 * control pannel --- > programs and features --- > "Turn windows features on or off" 
