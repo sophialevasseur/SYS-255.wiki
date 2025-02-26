@@ -59,19 +59,24 @@
 ## Admin Privileges 
 * In the Windows search type **lusrmgr.msc**
 * Right-click on **Users** and select **New User**
-* Username: sophia.levasseur-loc
-* Full Name: sophia.levasseur-loc
-* Description: New Local Admin Acct
+* Username: **sophia.levasseur-loc**
+* Full Name: **sophia.levasseur-loc**
+* Description: **New Local Admin Acct**
 * Create a password
 * select **Password never expires** and then **Create**
 -----
 ![image](https://github.com/user-attachments/assets/74cd942e-a17c-47be-8ebd-37990cc90389)
 ----- 
-* 
-
-
-
-
+* Add your user to the local administrator's group.
+* Under Users click on the user you just added
+* Enter the following information: 
+-----
+![{3ED655F0-7F32-4A12-A4B5-528E72BA7310}](https://github.com/user-attachments/assets/1c1bb5fa-1469-450e-8be1-298abb57eb83)
+-----
+* Click Ok and Ok 
+* Logout and log back in again
+-----
+## Network Configuration
 * **Network and Sharing Center** ---> **Ethernet0** --- > **Properties** --- > Select **Internet Protocol Version (TCP/IPv4)** and click **Properties**
 * Select "Use the following IP address" 
 * IP Address: **10.0.5.100**
@@ -81,23 +86,31 @@
 * Preferred DNS Server: **10.0.5.2**
 * Click **Ok** to save work
 -----
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+## fw01 gui configuration
+* On your wks open up Chrome
+* Type in the IP address of your firewall --- > **10.0.5.2**
+* Click **Advanced** and then **Proceed to 10.0.5.2**
+* This will bring you to the pfsense website
+* pfsense username: **admin**
+* pfsense password: **pfsense**
+* Click next until you see the following screen: 
+-----
+![{DCBE616B-EE94-4412-8A21-9567D37847A6}](https://github.com/user-attachments/assets/0ef48a6c-cd51-4b6a-a2d7-4f3826b4f9d1)
+-----
+* Hostname: fw01-sophia
+* Domain: sophia.local
+* Ensure **Override DNS** is checked
+* Click **Next**
+* No changes to the Time Server Information, click **Next**
+* At the bottom of the Configure WAN interface page uncheck **Block private networks from entering via WAN** and click **Next**
+* if LAN interface page looks like this then you are all good and click **Next **
+-----
+![{342E9493-5C0A-49C5-AA76-BEF6112619AA}](https://github.com/user-attachments/assets/971cebec-9f82-4121-a16e-86c5570ce2a2)
+-----
+* Set and confirm admin password then click **Next**
+* Click **Reload**
+* Once page is loaded click **Finish**, **Accept**, then **Close**
+-----
+* To test if everything was configured correctly you should be able to open up Champlains website or Google
+-----
+Youtube Video Link: https://www.youtube.com/watch?v=chi8JYeoYWk 
