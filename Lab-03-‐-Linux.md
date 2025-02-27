@@ -5,7 +5,8 @@
 * username: root
 * Password: Ch@mpl@1n!22
 
-* _nmtui_ --- > edit a connection --- > ens192
+* Command: `nmtui` 
+* Click edit a connection --- > ens192
 
 * IPv4 address --- > 10.0.5.3/24
 * Gateway --- > 10.0.5.2
@@ -17,7 +18,7 @@
 * hostname: dhcp01-sophia
 * quit
 
-* _ifconfig_ (check if IP address was added)
+* command: `ifconfig `(check if IP address was added)
 * _systemctl restart network_
 * _ifconfig_ (if IP not there it should be set now)
 * _exit_
