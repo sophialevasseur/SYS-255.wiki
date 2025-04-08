@@ -8,7 +8,7 @@
 * Use `sconfig` to bring you to the server configuration window in the CLI
 
 1. Choose option 1
-* > Change the domain to sophia.local
+> Change the domain to sophia.local
 2. Choose option 2
-* > 
+> 
 
