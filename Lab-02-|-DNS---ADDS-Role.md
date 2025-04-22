@@ -1,79 +1,149 @@
-**# Server 2019**
-* and edit the virtual machine properties for ad01 by adjusting the network adapter as so:
-* Server 2019 has already been installed for you.  
-* Start the VM and configure it as shown in the following instructions. 
-* Read -> Plan -> Do. 
+# Prelab Notes: 
+* Any sizable environment needs a Domain Name Server (DNS) so that you don't need to manually associate IP addresses with hostnames.  In Windows environments, you will often find that the DNS Server and a directory lookup service called Active Directory are combined on one platform.  We will configure such a system on a Windows Server 2019 virtual machine that provides Domain Name and Active Directory Services for the 10.0.5.0/24 network
 
-**# Host and Network Configuration**
-* If it is not already running, find and invoke server manager from the start menu
-* The Local Server Manager is probably the easiest way to begin the configuration changes
-* Another way to change Ethernet adapter options for IPv4 properties is via the network icon on the bottom-right in the task bar. 
-* Set the following:
-- IP Address:  10.0.5.5
-- Netmask: 255.255.255.0
-- Gateway 10.0.5.2 (Make sure fw01 is running).
-- DNS 10.0.5.2
-* Discoverable option.  If this dialog shows up, select Yes for those systems on your LAN.
-* Time should be set to UTC-5:00 Eastern Time (US & Canada)
-* Computer name:  ad01-yourname (make sure you get this right). 
+## Pre-requisites: 
+1. Lab 01 is completed
+* wks01 can ping champlain.edu through fw01
+2. Take a snapshot of your active directory before powering it on
 
-**# Check Networking**
-* Using a command or powershell prompt, double check that your hostname has been set and that you have external connectivity as shown below.
-- whoami
-- ping google.com
+# AD01 Setup
+## VM Adapter Settings: 
+* Change the adapter from WAN to LAN-your name
+* Click _Save_
+* Ensure you have taken a snapshot of the VM
+* Power on your Active Directory
 
-**# Installing the ADDS Role**
-* Open Server Manager.  From the Manage menu, Select Add Roles and Features
-* The following screenshots will show only those screens where non-default configuration is required.
-* Select Active Directory Domain Services->Add Features.  Pick Active Directory Domain Services
-* Choose the restart destination server option, and select yes on the confirmation dialog.  
+## Host and Network Configuration: 
+* Click the Network icon on the bottom-right in the taskbar
 
-**# Promotion**
-* After installation, we need to configure our server to be the primary domain controller for our domain (yourname.local).  Select the link to Promote this server to a domain controller.  Make absolutely sure you have set the hostname before moving forward with promoting this system.
-* We are going to create a new forest.  Name this forest yourname.local, where yourname is your first name.
-* Enter a DSRM password.  This password is used to recover the directory in case of error.  You would use it in production if things went terribly wrong.
+***
+![image](https://github.com/user-attachments/assets/4d339337-2812-45b1-ae28-f658816e0777)
 
-**# DNS Error**
-* Because we gave our environment a .local top level domain(TLD), an error is indicated during installation.  Valid top level domains are domains like .com, .gov, .edu, .net.  Because this is an internal domain, we will leave it as is.  The naming of local domains is the subject of many debates among systems administrators.
-* Installation will take a few minutes and a reboot.  When you log back in, you will be logging in as the Domain Administrator (with credentials in Active Directory) as opposed to the Local Administrator (credentials stored locally within Windows OS credentials & not in AD domain credentials).
-* Pro Tip: This frequently trips up newer admins, the difference between the 2 admin accounts since they both have “Administrator” as their account name. 
-* Please note this difference: Domain Admins have power over everything within an AD domain, whereas Local Admins have power over everything within a singular installed OS and not within AD.
+***
+* In the properties tab of your IPv4 set the following: 
+>* IP Address: 10.0.5.5
+>* Netmask: 255.255.255.0
+>* Gateway: 10.0.5.2
+>* DNS: 10.0.5.2
 
-**# DNS**
-* After installation and a lengthy reboot, you will find that your ad01 server's network configuration has changed somewhat.  Your DNS server now points to 127.0.0.1 (which is the local loopback adapter for ad01, i.e. it’s pointing back to itself), and DNS queries not handled locally are forwarded to fw01 which will in turn forward to its DNS Server.
+* If this option shows up select Yes: 
 
-**# Adding a DNS Record**
-* The following commands run from ad01 show that we cannot access fw01 by name and only by IP address.  We are going to create a DNS record on our server such that anyone using ad01 as a DNS server (including itself) can resolve the domain name fw01.yourname.local to 10.0.5.2.
+***
+![image](https://github.com/user-attachments/assets/287d5ed9-11cf-46a5-929d-14325f1a3267)
 
-**# DNS Manager**
-* Find and invoke DNS Manager from the Server Manager/DNS/AD01 context menu
+***
 
-**# Forward Lookup Zone - yourname.local**
-* Find and expand the forward lookup zone for your new domain
-* You should have an entry for ad01.yourname.  This allows you to ping ad01 by hostname and/or domain name.  We are going to add an entry for fw01
-* From the DNS Manager, select New Host (A or AAAA name):
-* Add a reference to fw01, go ahead and check "Create associated (PTR) record"
-* When your host is added, the capability to resolve a host by its hostname is enabled.  The reverse is not true.  We cannot get a hostname by IP address until we create a reverse lookup zone.
+* Computer name: ad01-sophia
 
-**# Reverse DNS**
-* Add a reverse primary lookup for all IP addresses in the 10.0.5.0/24 Network by selecting the New Zone options from the right-click context menu as shown below.  Use the defaults, and add a Network ID for 10.0.5.
-* Create a new PTR record from the A record of fw01-yourname and ad01-yourname by unchecking, applying checking the update PTR record check box, and re-applying fw01's properties.
-* The reverse dns entry for fw01 and ad01 should now be in the 5.0.10 reverse lookup zone.  You may need to refresh the view:
+### Checking the Network Accessibility
+* In **Powershell** succesfully enter the following commands before moving on:
+> * `whoami`
+> * `ping google.com`
 
-**# Create Named Domain Users on ad01**
-* It is very easy to become confused between local accounts on either WKS1 and AD01 and domain accounts that are available on every system in the domain.  * We are going to create a named domain administrator account as well as a named non-privileged user account.  
-* On AD01, find the Active Directory Users and Computers option.
-* Under the Domain's user folder, add a new User.
-* This user (first.lastname-adm) will be a Domain Administrator and will have a distinct suffix (ADM) to show this.
-* Uncheck user must change password at next login.
-* Create a non-privileged account (Skip the addition to Domain Admins) for user first.lastname
-* From this point forward you will login using your AD first.lastname or first.lastname-adm accounts depending on the privileges you need, and not the local accounts.
+***
+![image](https://github.com/user-attachments/assets/e04c47e2-5ade-4f26-8f07-f915b5da1f92)
 
-**# Preparing wks01 to join yourname.local**
-* Set wks01's DNS to 10.0.5.5 (ad01's address), since our DNS has those 2 new A and PTR records created earlier.
-* This is important: Anytime you have a new system that needs to join the domain, it needs to refer to the domain’s DNS server.  This concept may trip you up in follow on assessments if you neglect this
-* Now that you are using your new DNS server, we can attempt to ping by hostname.  The following screen shows that you should be able to do a reverse lookup to fw01's PTR record using nslookup.  You can also ping by fully qualified hostname.  You cannot ping by the unqualified "fw01" hostname because we are not a domain joined system yet nor do we have a DNS suffix configured for yourname.local on wks01.
+***
 
-**# Joining WKS01 to your new domain**
-* If you haven't changed the hostname from the random assigned hostname, do so now.  Call it wks01-yourname.
-* If everything went well, you will be prompted for an administrator password.  Use the one you just created on AD01.  You should have been successfully welcomed to the yourname domain.
+## Installing the ADDS Role: 
+* Open **Server Manager** and Select _Add Roles and Features_
+* **Before you begin** → Click _Next_
+* **Installation type** → Click _Next_ (default role-based)
+* **Server Selection** → Click _Next_ (ensure your ad01-sophia is selected)
+* **Server Roles** → Select _Active Directory Domain Services_ → _Add Features_ → _Next_
+***
+![image](https://github.com/user-attachments/assets/c3431503-f487-4a78-90ad-63d3db7234ba)
+***
+* **Features** → Click _Next _
+* **AD/DS** → Click _Next_
+* **Confirmation** → _Install_
+* Once installed, click the option that says _Promote this server to a domain controller_
+***
+<img width="460" alt="image" src="https://github.com/user-attachments/assets/ab8d1e98-0809-46ec-9bbc-c05c8f959bbd" />
+
+***
+
+## Configuring the Domain Controller:
+* **Deployment Configuration** → Select _Add a New Forest_ and next to root domain name type sophia.local
+* **Domain Controller Options** → Under the password field, create and confirm a new password → Click _Next_
+* **DNS Options** → Click _Next_
+* **Aditional options** → Your name should pop up like this:
+
+***
+![image](https://github.com/user-attachments/assets/6048c9ba-a7b8-4696-b246-3dbf67289cdb)
+
+***
+* **Paths** → Click _Next_
+* **Review Options** → Click _Next_
+* **Prerequisites check** → Click _Install_
+* Your computer will restart automatically and you can log in with your newly generated password
+
+## DNS Set-up:
+* Go to Server Manager and under _Tools_ click _DNS_
+* Click the down arrow on _**ad01-sophia**_, click the down arrow on _Forward Lookup Zone_, and then right click _sophia.local_
+* Click _Create a New A (Host)_ and create a Forward Lookup Zone for your Windows 11 (Don't make one for Subdomain yet)
+* Create a reverse lookup zone by right-clicking on it and create a new A record
+
+***
+![image](https://github.com/user-attachments/assets/f1f14f26-12e2-4d2a-893a-5871bea9a0dc)
+
+***
+![image](https://github.com/user-attachments/assets/26b6c2af-7432-4d81-b891-4dba5e55e54d)
+
+***
+
+## Create Named Domain Users on ad01
+* Open up your **Server Manager**, click on _Tools_, and then click _Active Directory Users and Computers_
+* Arrow down until you see your domain's folders, then right-click on _Users_ → _New_ → _User_
+
+***
+![image](https://github.com/user-attachments/assets/59dfa032-4988-45d4-83e8-673101da09c5)
+
+***
+
+* Fill out your user information as it applies to you
+
+***
+![image](https://github.com/user-attachments/assets/a8b7656c-dfff-4aa6-9609-e47bca3875c0)
+
+***
+* In your users folder you should now be able to see the user you created, right-click it then select _Add to Group..._
+* In the select groups section click _Advanced_ then _Find_, from there you can scroll down and select Domain Admins
+* You should see something similar to this:
+
+***
+![image](https://github.com/user-attachments/assets/1cb6fb02-dd44-4fb7-afad-4d5fb72674c0)
+
+***
+* Once you see that screen, click _OK_ 
+* To add a non-priviledged account complete the same process but skip the addition to Domain Admins
+
+## Preparing wks01 to join sophia.local
+* In your wks01 VM go to your IPv4 settings and change the preferred DNS to 10.0.5.5 (ad01 address)
+
+***
+![image](https://github.com/user-attachments/assets/ea6617a1-8bbb-4d5b-ac26-3c4511253504)
+
+***
+
+## Joining WKS01 to your new domain
+### Naming wks01 (If you haven't done so already)
+* Right-click on _This PC_
+* Click _Advanced System Settings_ 
+* In _System Properties_, click _Computer Name_, then _Change_
+* I changed my computer to **ad01-sophia**
+* It then requires a restart of your computer
+
+***
+![image](https://github.com/user-attachments/assets/35187fb6-942b-4470-bd54-326e42766292)
+
+***
+![image](https://github.com/user-attachments/assets/a074f10e-3e16-4353-b791-3a9529907a8b)
+
+***
+
+* From here your wks01 should restart and be added to sophia.local
+
+# References
+* Video Tutorial: [Lab 02 | DNS + ADDS Role](https://www.youtube.com/watch?v=01eqPCVmAZI)
+* Lab Instructions: [SYS-255-Lab02-ADDS](https://docs.google.com/document/d/1p_SAaRlDF_noFukhFArUedUR1bblM1nifSaRPDSG1tY/edit?tab=t.0#heading=h.2ijma45asmp2)
