@@ -126,6 +126,6 @@
 * To test if everything was configured correctly you should be able to open up Champlains website or Google
 -----
 # References: 
-Video Tutorial: [Lab 01 | Environment Setup](https://www.youtube.com/watch?v=chi8JYeoYWk)
-Default Passwords: [Default VM Passwords](https://docs.google.com/document/d/1h97gchVRnHQyo4mL3GtkHYTuKJqeFtwbqCwcLnZ1Reo/edit?tab=t.0#heading=h.m87nwp9nkyur)
-Lab Instructions: [SYS255-Lab01](https://docs.google.com/document/d/1-XcJ2gEjgBkTEluPB4NYKCjHchag2m1UZANIAqLSLMU/edit?tab=t.0#heading=h.23gysb7e448l)
+* Video Tutorial: [Lab 01 | Environment Setup](https://www.youtube.com/watch?v=chi8JYeoYWk)
+* Default Passwords: [Default VM Passwords](https://docs.google.com/document/d/1h97gchVRnHQyo4mL3GtkHYTuKJqeFtwbqCwcLnZ1Reo/edit?tab=t.0#heading=h.m87nwp9nkyur)
+* Lab Instructions: [SYS255-Lab01](https://docs.google.com/document/d/1-XcJ2gEjgBkTEluPB4NYKCjHchag2m1UZANIAqLSLMU/edit?tab=t.0#heading=h.23gysb7e448l)
