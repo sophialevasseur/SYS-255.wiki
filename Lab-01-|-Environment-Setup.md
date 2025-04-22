@@ -1,18 +1,30 @@
-# fw01
-* **Teachers Note**: This lab is the very first step in building a small enterprise network and will serve as the foundation of future labs.  Some of you may be familiar with VMWare Workstation.  This environment is very similar but allows remote access and leverages the VMWare vsphere product.  In this lab you will:
+# Lab Note
+**Teachers Note** 
+* This lab is the very first step in building a small enterprise network and will serve as the foundation of future labs.  Some of you may be familiar with VMWare Workstation.  This environment is very similar but allows remote access and leverages the VMWare vsphere product.  In this lab you will:
+
 1. Become familiar with your lab environment
 2. Configure your own firewall that separates your student local area network from the other students in the class (SYS255-WAN)
 3. Configure a single Windows 10 Workstation to communicate with the Internet
------
+
+# fw01
+## VM Settings
 * In your VM settings change your network adapters 
 * Network Adapter 1: SYS-255-02-WAN
 * Network Adapter 2: SYS-255-02-LAN sophia-levasseur
------
+
+***
+
 * Power on your fw01 VM and Open a VM Console
 * **Teachers Note**: The default username for pfsense is Champuser
 * **Teachers Note**: The default password for pfsense is Ch@mpl@1n!22
+* **The default passwords are linked at the bottom of this page**
+
+***
+
 ![image](https://github.com/user-attachments/assets/10927132-968f-4d76-b6d4-2e7e00879c49)
------
+
+***
+
 ## Assign Interfaces
 * **Self Note**: Selecting 4 will reset to factory defaults
 ### Select 1 to reassign Network Interfaces and follow the following steps:
@@ -113,4 +125,7 @@
 -----
 * To test if everything was configured correctly you should be able to open up Champlains website or Google
 -----
-Youtube Video Link: https://www.youtube.com/watch?v=chi8JYeoYWk 
+# References: 
+Video Tutorial: [Lab 01 | Environment Setup](https://www.youtube.com/watch?v=chi8JYeoYWk)
+Default Passwords: [Default VM Passwords](https://docs.google.com/document/d/1h97gchVRnHQyo4mL3GtkHYTuKJqeFtwbqCwcLnZ1Reo/edit?tab=t.0#heading=h.m87nwp9nkyur)
+Lab Instructions: [SYS255-Lab01](https://docs.google.com/document/d/1-XcJ2gEjgBkTEluPB4NYKCjHchag2m1UZANIAqLSLMU/edit?tab=t.0#heading=h.23gysb7e448l)
