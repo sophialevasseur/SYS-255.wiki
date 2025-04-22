@@ -9,7 +9,7 @@
 * Make sure that all VMs can ping each other
 * Once all VMs can ping we can start setting up the AD
 
-# AD Set-up
+# Parent AD Set-up
 ### Naming the Parent AD:
 * Right-click on _This PC_
 * Click _Advanced System Settings_ 
@@ -72,6 +72,12 @@ Right click on _This PC_
 * I changed my computer to **ad02-sophia**
 * It then requires a restart of your computer
 
+### Adding Subdomain to DNS record on Parent Domain: 
+* Go to Server Manager and under _Tools_ click _DNS_
+* Click the down arrow on _**ad01-sophia**_, click the down arrow on _Forward Lookup Zone_, and then right click _sophia.local_
+* Click _Create a New A (Host)_ and create a Forward Lookup Zone for your ad02-sophia
+* Create a reverse lookup zone
+
 ### Setting up the Subdomain portion:
 * ***You will be setting up the first section similar to how you set up the domain portion***
 * On Server Manager click on _Add Roles and Features_
@@ -91,18 +97,44 @@ Right click on _This PC_
 * **DNS Options** → Click _Next_
 * **Aditional options** → Your name should pop up like this:
 
+***
 
+![image](https://github.com/user-attachments/assets/e9c9684c-1ed3-4ad4-add4-a6ac9530d273)
 
+***
 
 * **Paths** → Click _Next_
 * **Review Options** → Click _Next_
 * **Prerequisites check** → Click _Install_
 * Your computer will restart automatically and you can log in with your newly generated password
 
+# Troubleshooting
+### Adding the Subdomain Deployment Configuration:
+* When I started adding a subdomain to my network I got this error: 
 
+***
+![image](https://github.com/user-attachments/assets/0adac6c9-055d-43b0-acbe-791ba889c1c8)
 
+***
+1. The first thing I checked was connectivity to my Parent Domain
+* From here I realized that I couldn't ping sophia.local from my subdomain VM
+* Once I realized this I went to my IPv4 settings and made it so that my parent domain was under the preferred DNS setting
+* After changing this I went back and was able to ping and nslookup sophia.local
+* Going back to the deploymet configuration I had the same error as before so I realized this wasn't the fix
+2. The next thing I did was go to the parent VM and ensure that all the necessary services there were up and running properly which they were
+3. The next thing that I tried was logging in with a slightly different username
+* Rather than using the credentials _SOPHIA\administrator_ or _sophia\administrator_ I tried _administrator@sophia.local_ and my administrator password which worked
 
+### Subdomain Install Error
+* When I was about to install the subdomain I got this error that wouldn't let me continue: 
 
+***
+![image](https://github.com/user-attachments/assets/afa66196-acd4-4f8b-b103-60540b478172)
 
-
-
+***
+1. I quickly realized that I received this error because rather than downloading a new VM I just cloned mine and it has the same identifying information as the parent domain did. With the knowledge that I have now I realize that I simply could have gone to the VM settings and regenerated the MAC addresss, but rather than doing that I redownloaded a new Windows Server 2025.
+2. Before I downloaded another VM I attempted to regenerate it from a file
+* I went to C:\\Windows\System32\Sysprep and started the application Sysprep
+* This will restart my VM to the factory reset and give it new information
+3. Unfortunately that didn't end up working so I created a new VM from scratch
+* Once I created a new VM (that has to be the same version of the parent VM) I went through the same steps as before and was able to successfully install the subdomain on the VM. 
