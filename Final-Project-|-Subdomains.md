@@ -125,6 +125,11 @@ Right click on _This PC_
 3. The next thing that I tried was logging in with a slightly different username
 * Rather than using the credentials _SOPHIA\administrator_ or _sophia\administrator_ I tried _administrator@sophia.local_ and my administrator password which worked
 
+***
+![image](https://github.com/user-attachments/assets/7c520370-4390-4f30-92a3-b9f3312c535c)
+
+***
+
 ### Subdomain Install Error
 * When I was about to install the subdomain I got this error that wouldn't let me continue: 
 
@@ -138,3 +143,7 @@ Right click on _This PC_
 * This will restart my VM to the factory reset and give it new information
 3. Unfortunately that didn't end up working so I created a new VM from scratch
 * Once I created a new VM (that has to be the same version of the parent VM) I went through the same steps as before and was able to successfully install the subdomain on the VM. 
+
+# References:
+1. [Setting Up New Sub-Domain in AD Forest](https://www.youtube.com/watch?v=vAe_pD5OmzQ) 
+2. [Active Directory domain join troubleshooting guidance](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/active-directory-domain-join-troubleshooting-guidance)
