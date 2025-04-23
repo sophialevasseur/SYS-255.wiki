@@ -81,7 +81,7 @@
 ## DNS Set-up:
 * Go to Server Manager and under _Tools_ click _DNS_
 * Click the down arrow on _**ad01-sophia**_, click the down arrow on _Forward Lookup Zone_, and then right click _sophia.local_
-* Click _Create a New A (Host)_ and create a Forward Lookup Zone for your Windows 11 (Don't make one for Subdomain yet)
+* Click _Create a New A (Host)_ and create a Forward Lookup Zone for your workstation 11 (Don't make one for Subdomain yet)
 * Create a reverse lookup zone by right-clicking on it and create a new A record
 
 ***
