@@ -107,6 +107,12 @@ Right click on _This PC_
 * **Review Options** → Click _Next_
 * **Prerequisites check** → Click _Install_
 * Your computer will restart automatically and you can log in with your newly generated password
+* This should be the screen you see when your computer restarts: 
+
+***
+![{6B775ABA-B119-47DF-B61F-C32A27AE1E5D}](https://github.com/user-attachments/assets/a8e68f33-012f-47a1-b356-4a2c8fa94a85)
+
+***
 
 # Troubleshooting
 ### Adding the Subdomain Deployment Configuration:
