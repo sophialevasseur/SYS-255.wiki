@@ -1,5 +1,5 @@
 # Making your Users, Groups, and adding Users to Groups:
-##Creating Users:
+## Creating Users:
 * On your DHCP VM
 * Elevate to root: 
 * `sudo -i`
